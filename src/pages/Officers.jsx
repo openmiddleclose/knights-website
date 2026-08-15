@@ -21,7 +21,8 @@ export default function Officers() {
   const fetchOfficers = async () => {
     const { data, error } = await supabase
       .from("officers")
-      .select("*");
+  .select("*")
+  .order("order", { ascending: true });
 
     console.log("DATA:", data);
     console.log("ERROR:", error);
